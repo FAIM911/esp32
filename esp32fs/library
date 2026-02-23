@@ -1,0 +1,6 @@
+WiFiManager by tzapu
+MFRC522
+ArduinoJson
+ESPAsyncWebServer
+AsyncTCP
+SPIFFSs

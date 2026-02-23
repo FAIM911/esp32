@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ESP32 IT Enterprise</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/justgage"></script>
+<style>
+body{background:#0f172a;color:white;font-family:sans-serif;}
+.card{background:#1e293b;border-radius:20px;padding:20px;margin:10px;box-shadow:0 0 20px #06b6d4;}
+</style>
+</head>
+<body>
+
+<h2>ESP32 Enterprise Dashboard</h2>
+
+<div class="card">
+<h3>Temperature</h3>
+<h1 id="temp">0</h1>
+</div>
+
+<div class="card">
+<h3>WiFi RSSI</h3>
+<h1 id="rssi">0</h1>
+</div>
+
+<div class="card">
+<h3>Last Card</h3>
+<h2 id="uid">-</h2>
+</div>
+
+<canvas id="chart"></canvas>
+
+<script>
+var ctx=document.getElementById("chart").getContext("2d");
+var chart=new Chart(ctx,{
+type:"line",
+data:{labels:[],datasets:[{label:"Temp",data:[],borderColor:"cyan"}]}
+});
+
+setInterval(()=>{
+fetch("/data")
+.then(res=>res.json())
+.then(data=>{
+document.getElementById("temp").innerText=data.temp;
+document.getElementById("rssi").innerText=data.rssi;
+document.getElementById("uid").innerText=data.uid;
+chart.data.labels.push("");
+chart.data.datasets[0].data.push(data.temp);
+chart.update();
+});
+},2000);
+</script>
+
+</body>
+</html>
